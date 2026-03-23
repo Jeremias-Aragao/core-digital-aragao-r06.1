@@ -1,0 +1,51 @@
+{% extends 'base_public.html' %}
+
+{% block title %}Portfólio | Core Digital Aragão{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Portfólio</span>
+        <h1>Projetos e trabalhos em destaque</h1>
+        <p>
+            Conheça alguns projetos, páginas e soluções que demonstram organização,
+            apresentação profissional e visão estratégica.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cards-grid">
+        {% for projeto in projetos %}
+        <article class="module-card">
+            <img
+                src="{{ projeto.imagem }}"
+                alt="{{ projeto.titulo }}"
+                style="width: 100%; border-radius: 14px; margin-bottom: 14px;"
+            >
+            <h3>{{ projeto.titulo }}</h3>
+            <p>{{ projeto.descricao }}</p>
+            <a class="btn btn-secondary btn-small" href="{{ projeto.link }}">
+                Saiba mais
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section soft-section">
+    <div class="container">
+        <div class="panel-card" style="text-align: center; padding: 32px;">
+            <span class="eyebrow">Seu próprio portfólio</span>
+            <h2>Deseja ter seu próprio portfólio?</h2>
+            <p style="margin: 14px 0 22px; color: var(--text-soft);">
+                Posso criar um portfólio profissional, bonito, organizado e alinhado ao seu posicionamento.
+            </p>
+
+            <a class="btn btn-primary" href="{{ whatsapp_link }}" target="_blank">
+                Deseja ter seu próprio portfólio? Clique aqui.
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
